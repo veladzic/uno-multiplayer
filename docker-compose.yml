@@ -1,0 +1,39 @@
+services:
+  backend:
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      CLIENT_ORIGIN: https://uno.veladzic.site
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./app/backend/src:/usr/src/app/src
+  frontend:
+    build:
+      context: ./app/frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_BACKEND_URL: https://uno-backend.veladzic.site
+        VITE_BACKEND_HOST: uno-backend.veladzic.site
+        VITE_BACKEND_PROTOCOL: https
+        VITE_ALLOWED_HOSTS: uno.veladzic.site
+        VITE_API_BASE_URL: https://uno-backend.veladzic.site
+        VITE_SOCKET_BASE_URL: https://uno-backend.veladzic.site
+        VITE_DEFAULT_BACKEND_PORT: "443"
+    depends_on:
+      - backend
+    environment:
+      VITE_BACKEND_URL: https://uno-backend.veladzic.site
+      VITE_BACKEND_HOST: uno-backend.veladzic.site
+      VITE_BACKEND_PROTOCOL: https
+      VITE_ALLOWED_HOSTS: uno.veladzic.site
+      VITE_API_BASE_URL: https://uno-backend.veladzic.site
+      VITE_SOCKET_BASE_URL: https://uno-backend.veladzic.site
+      VITE_DEFAULT_BACKEND_PORT: 443
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./app/frontend/src:/usr/src/app/src

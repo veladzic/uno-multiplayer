@@ -1,0 +1,13 @@
+/node_modules
+app/backend/node_modules
+app/frontend/node_modules
+app/backend/build
+app/frontend/dist
+.env
+app/backend/.env
+app/frontend/.env
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+.DS_Store
+Thumbs.db
